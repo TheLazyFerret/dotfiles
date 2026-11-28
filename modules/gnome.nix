@@ -29,4 +29,11 @@
     gnome-contacts
   ];
 
+  # Additional programs and extensions.
+  environment.systemPackages = with pkgs; [
+    gnome-extension-manager
+    gnomeExtensions.appindicator
+    gnomeExtensions.caffeine
+  ];
+
 }
