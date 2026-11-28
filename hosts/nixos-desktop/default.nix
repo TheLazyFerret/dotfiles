@@ -44,8 +44,9 @@
   # Packages
   programs.firefox.enable = true;
   environment.systemPackages = with pkgs; [
-    qbittorrent
-    zed-editor
+    heroic      # Game launcher for GOG
+    qbittorrent # Torrent client
+    zed-editor  # IDE
   ];
 
   # Gaming stuff and optimization
@@ -54,12 +55,13 @@
   hardware.steam-hardware.enable = true;
 
   # Flatpaks
+  # Mostly for pripietary stuff, 
+  # or packages that simply works better on flatpak.
   services.flatpak.enable = true;
   services.flatpak.update.onActivation = true;
   services.flatpak.packages = [
     "org.telegram.desktop"
     "dev.vencord.Vesktop"
-    "com.heroicgameslauncher.hgl"
     "com.valvesoftware.Steam"
     "com.github.tchx84.Flatseal"
     "org.prismlauncher.PrismLauncher"
