@@ -40,6 +40,7 @@
   };
 
   # Packages
+  programs.firefox.enable = true;
   environment.systemPackages = with pkgs; [];
 
   # Gaming stuff and optimization
@@ -51,7 +52,9 @@
   # Flatpaks
   services.flatpak.enable = true;
   services.flatpak.packages = [
-    "org.mozilla.firefox"
+    "org.telegram.desktop"
+    "dev.vencord.Vesktop"
+    "com.heroicgameslauncher.hgl"
   ];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
