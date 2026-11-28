@@ -1,0 +1,5 @@
+# Build output
+result
+
+# Text editor aux files
+*.swp
