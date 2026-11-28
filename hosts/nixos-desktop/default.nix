@@ -1,8 +1,9 @@
-{ config, pkgs, ... }:
+{ config, pkgs, ... }: 
 
 {
   imports = [ 
-      /etc/nixos/hardware-configuration.nix
+      ./hardware-configuration.nix
+      ../../modules/gnome.nix
   ];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
@@ -27,10 +28,6 @@
     LC_TELEPHONE = "es_ES.UTF-8";
     LC_TIME = "es_ES.UTF-8";
   };
-
-  # Enable the GNOME Desktop Environment.
-  services.displayManager.gdm.enable = true;
-  services.desktopManager.gnome.enable = true;
 
   # Configure keymap in X11
   services.xserver.xkb = {
@@ -63,6 +60,7 @@
      git
      tealdeer
      bat
+     tree
   ];
 
 
