@@ -1,6 +1,10 @@
 { pkgs, ... }:
 
 {
+  imports = [
+    ./sound.nix
+  ];
+
   services.xserver.enable = false;
 
   services.displayManager.gdm.enable = true;
