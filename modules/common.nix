@@ -1,6 +1,11 @@
 { pkgs, config, ... }: 
 
 {
+  # Hibernation most of the times doesn't work on linux. Also I don't use it.
+  systemd.targets.hibernate.enable = false;
+  systemd.targets.hybrid-sleep.enable = false;
+  systemd.targets.suspend-then-hibernate.enable = false;
+
   # Enable flakes and other commands.
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
