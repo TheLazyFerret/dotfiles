@@ -4,9 +4,9 @@
   imports = [ 
       ./hardware-configuration.nix
       ../../modules/gnome.nix
+      ../../modules/utilities.nix
+      ../../modules/sound.nix
   ];
-
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
@@ -36,16 +36,6 @@
   };
   console.keyMap = "us-acentos";
 
-  # Enable sound with pipewire.
-  services.pulseaudio.enable = false;
-  security.rtkit.enable = true;
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    alsa.support32Bit = true;
-    pulse.enable = true;
-  };
-
   users.users."lazyferret" = {
     isNormalUser = true;
     description = "LazyFerret";
@@ -55,14 +45,7 @@
 
   programs.firefox.enable = true;
 
-  environment.systemPackages = with pkgs; [
-     vim
-     git
-     tealdeer
-     bat
-     tree
-  ];
-
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
   system.stateVersion = "26.05"; 
 }
