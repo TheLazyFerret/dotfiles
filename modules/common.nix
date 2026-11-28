@@ -11,13 +11,17 @@
   services.fwupd.enable = true;
 
   # Optimization of the store.
-  nix.optimise.automatic = true;
-  
+  nix.optimise = {
+    automatic = true;
+    persistent = true;
+  };
+
   # Delete *unused stuff older than 30d
   nix.gc = {
     automatic = true;
     dates = "weekly";
     options = "--delete-older-than 30d";
+    persistent = true;
   };
 
   # Install vim
