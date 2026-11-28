@@ -3,19 +3,21 @@
 {
   imports = [ 
       ./hardware-configuration.nix
+      ../../modules/common.nix
+      ../../modules/user.nix
       ../../modules/gnome.nix
-      ../../modules/utilities.nix
-      ../../modules/sound.nix
-      ../../modules/games.nix
   ];
 
+  # Bootloader and kernel
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
+  # Network
   networking.hostName = "nixos-desktop";
   networking.networkmanager.enable = true;
 
+  # Localization
   time.timeZone = "Atlantic/Canary";
   i18n.defaultLocale = "es_ES.UTF-8";
   i18n.extraLocaleSettings = {
@@ -30,21 +32,21 @@
     LC_TIME = "es_ES.UTF-8";
   };
 
-  # Configure keymap in X11
+  # Keymap
+  console.keyMap = "us-acentos";
   services.xserver.xkb = {
     layout = "us";
     variant = "intl";
   };
-  console.keyMap = "us-acentos";
 
-  users.users."lazyferret" = {
-    isNormalUser = true;
-    description = "LazyFerret";
-    extraGroups = [ "networkmanager" "wheel" ];
-    packages = with pkgs; [];
-  };
-
+  # Packages
   environment.systemPackages = with pkgs; [];
+
+  # Gaming stuff and optimization
+  programs.gamemode.enable = true;
+  programs.gamescope.enable = true;
+
+  documentation.nixos.enable = false;
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
