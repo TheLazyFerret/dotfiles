@@ -3,6 +3,7 @@
 {
   imports = [ 
       ./hardware-configuration.nix
+      ./suspend.nix
       ../../modules/common.nix
       ../../modules/user.nix
       ../../modules/gnome.nix
