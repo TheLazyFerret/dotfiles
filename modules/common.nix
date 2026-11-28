@@ -1,6 +1,9 @@
 { pkgs, config, ... }: 
 
 {
+  # Firmware updates.
+  services.fwupd.enable = true;
+
   # Optimization of the store.
   nix.optimise.automatic = true;
   

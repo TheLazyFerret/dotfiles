@@ -1,6 +1,7 @@
 { pkgs, ... }:
 
 {
+  # My personal user profile.
   users.users."lazyferret" = {
     isNormalUser = true;
     description = "LazyFerret";

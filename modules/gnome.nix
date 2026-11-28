@@ -1,15 +1,18 @@
 { pkgs, ... }:
 
 {
+  # Import the sound module.
   imports = [
     ./sound.nix
   ];
 
+  # Disable the X11 session.
   services.xserver.enable = false;
 
   services.displayManager.gdm.enable = true;
   services.desktopManager.gnome.enable = true;
 
+  # Disable the gnome-software app.
   services.gnome.gnome-software.enable = false;
 
   environment.gnome.excludePackages = with pkgs; [

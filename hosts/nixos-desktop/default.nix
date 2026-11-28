@@ -47,6 +47,7 @@
   programs.gamemode.enable = true;
   programs.gamescope.enable = true;
 
+  # Disable the nixos documentation file
   documentation.nixos.enable = false;
 
   # Flatpaks
@@ -55,6 +56,8 @@
     "org.telegram.desktop"
     "dev.vencord.Vesktop"
     "com.heroicgameslauncher.hgl"
+    "com.valvesoftware.Steam"
+    "com.github.tchx84.Flatseal"
   ];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
