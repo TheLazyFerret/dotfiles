@@ -6,6 +6,7 @@
       ../../modules/gnome.nix
       ../../modules/utilities.nix
       ../../modules/sound.nix
+      ../../modules/games.nix
   ];
 
   boot.loader.systemd-boot.enable = true;
@@ -43,7 +44,7 @@
     packages = with pkgs; [];
   };
 
-  programs.firefox.enable = true;
+  environment.systemPackages = with pkgs; [];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
