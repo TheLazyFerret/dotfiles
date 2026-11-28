@@ -48,6 +48,12 @@
 
   documentation.nixos.enable = false;
 
+  # Flatpaks
+  services.flatpak.enable = true;
+  services.flatpak.packages = [
+    "org.mozilla.firefox"
+  ];
+
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
   system.stateVersion = "26.05"; 
