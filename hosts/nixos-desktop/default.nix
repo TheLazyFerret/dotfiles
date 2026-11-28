@@ -44,6 +44,7 @@
   programs.firefox.enable = true;
   environment.systemPackages = with pkgs; [
     qbittorrent
+    zed-editor
   ];
 
   # Gaming stuff and optimization
