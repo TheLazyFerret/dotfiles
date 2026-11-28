@@ -48,9 +48,7 @@
   # Gaming stuff and optimization
   programs.gamemode.enable = true;
   programs.gamescope.enable = true;
-
-  # Disable the nixos documentation file
-  documentation.nixos.enable = false;
+  hardware.steam-hardware.enable = true;
 
   # Flatpaks
   services.flatpak.enable = true;
@@ -63,8 +61,6 @@
     "com.github.tchx84.Flatseal"
     "org.prismlauncher.PrismLauncher"
   ];
-
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
   system.stateVersion = "26.05"; 
 }

@@ -1,6 +1,12 @@
 { pkgs, config, ... }: 
 
 {
+  # Enable flakes and other commands.
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+
+  # Disable the nixos documentation file.
+  documentation.nixos.enable = false;
+
   # Firmware updates.
   services.fwupd.enable = true;
 
