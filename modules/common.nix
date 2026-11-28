@@ -20,11 +20,16 @@
     options = "--delete-older-than 30d";
   };
 
-  # Common packages
+  # Install vim
+  programs.vim = {
+    enable = true;
+    defaultEditor = true;
+  };
+
+  # Packages
   environment.systemPackages = with pkgs; [
     # Basic stuff
     htop
-    vim
     git
     tree
 
