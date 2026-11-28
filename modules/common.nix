@@ -1,4 +1,4 @@
-{ pkgs, config, ... }: 
+{ pkgs, ... }: 
 
 {
   # Hibernation most of the times doesn't work on linux. Also I don't use it.

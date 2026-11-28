@@ -1,4 +1,4 @@
-{ config, pkgs, ... }: 
+{ pkgs, ... }: 
 
 {
   imports = [ 
@@ -42,12 +42,12 @@
   };
 
   # Packages
-  programs.firefox.enable = true;
   environment.systemPackages = with pkgs; [
     heroic      # Game launcher for GOG
     qbittorrent # Torrent client
     zed-editor  # IDE
   ];
+  programs.firefox.enable = true;
 
   # Gaming stuff and optimization
   programs.gamemode.enable = true;

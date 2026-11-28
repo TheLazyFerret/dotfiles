@@ -1,4 +1,4 @@
-{ pkgs, ... }: 
+{ ... }: 
 
 {
   # Ensure pulseaudio is disabled.

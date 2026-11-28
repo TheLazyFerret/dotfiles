@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ ... }:
 
 {
   # My personal user profile.
@@ -6,7 +6,7 @@
     isNormalUser = true;
     description = "LazyFerret";
     extraGroups = [ "networkmanager" "wheel" ];
-    packages = with pkgs; [];
+    #packages = with pkgs; [];
   };
 
 }
