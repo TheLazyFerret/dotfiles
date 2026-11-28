@@ -41,7 +41,9 @@
 
   # Packages
   programs.firefox.enable = true;
-  environment.systemPackages = with pkgs; [];
+  environment.systemPackages = with pkgs; [
+    qbittorrent
+  ];
 
   # Gaming stuff and optimization
   programs.gamemode.enable = true;
@@ -58,6 +60,7 @@
     "com.heroicgameslauncher.hgl"
     "com.valvesoftware.Steam"
     "com.github.tchx84.Flatseal"
+    "org.prismlauncher.PrismLauncher"
   ];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
