@@ -8,6 +8,7 @@
       ../../modules/user.nix
       ../../modules/gnome.nix
       ../../modules/nix-ld.nix
+      ../../modules/container.nix
   ];
 
   # Bootloader and kernel
