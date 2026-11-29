@@ -1,6 +1,12 @@
 { pkgs, ... }: 
 
 {
+  # Swap file.
+  swapDevices = [{
+    device = "/var/lib/swapfile";
+    size = 8 * 1024; # 8 GiB
+  }];
+  
   # Hibernation most of the times doesn't work on linux. Also I don't use it.
   systemd.targets.hibernate.enable = false;
   systemd.targets.hybrid-sleep.enable = false;
@@ -41,6 +47,7 @@
     htop
     git
     tree
+    fastfetch # hehe :>
 
     # Other utilities
     tealdeer
