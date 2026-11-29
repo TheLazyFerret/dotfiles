@@ -47,6 +47,7 @@
     heroic      # Game launcher for GOG
     qbittorrent # Torrent client
     zed-editor  # IDE
+    distrobox   # FHS and fun stuff container
   ];
   programs.firefox.enable = true;
 
