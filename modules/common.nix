@@ -41,6 +41,14 @@
     defaultEditor = true;
   };
 
+  # Enable zsh
+  programs.zsh = {
+    enable = true;
+    enableCompletion = true;
+    autosuggestions.enable = true;
+    syntaxHighlighting.enable = true;
+  };
+
   # Packages
   environment.systemPackages = with pkgs; [
     # Basic stuff
@@ -52,5 +60,6 @@
     # Other utilities
     tealdeer
     bat
+    starship
   ];
 }
