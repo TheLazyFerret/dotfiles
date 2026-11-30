@@ -3,12 +3,10 @@
 {
   imports = [ 
       ./hardware-configuration.nix
-      ./suspend.nix
+      ./suspend-fix.nix
       ../../modules/common.nix
       ../../modules/user.nix
-      ../../modules/gnome.nix
-      ../../modules/nix-ld.nix
-      ../../modules/container.nix
+      ../../modules/desktop
   ];
 
   # Bootloader and kernel
@@ -42,32 +40,8 @@
     variant = "intl";
   };
 
-  # Packages
-  environment.systemPackages = with pkgs; [
-    heroic      # Game launcher for GOG
-    qbittorrent # Torrent client
-    zed-editor  # IDE
-    distrobox   # FHS and fun stuff container
-  ];
-  programs.firefox.enable = true;
-
-  # Gaming stuff and optimization
-  programs.gamemode.enable = true;
-  programs.gamescope.enable = true;
-  hardware.steam-hardware.enable = true;
-
-  # Flatpaks
-  # Mostly for pripietary stuff, 
-  # or packages that simply works better on flatpak.
-  services.flatpak.enable = true;
-  services.flatpak.update.onActivation = true;
-  services.flatpak.packages = [
-    "org.telegram.desktop"
-    "dev.vencord.Vesktop"
-    "com.valvesoftware.Steam"
-    "com.github.tchx84.Flatseal"
-    "org.prismlauncher.PrismLauncher"
-  ];
+  # Packages only for this host.
+  # environment.systemPackages = with pkgs; [];
 
   system.stateVersion = "26.05"; 
 }

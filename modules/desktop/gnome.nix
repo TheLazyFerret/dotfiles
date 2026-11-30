@@ -1,11 +1,6 @@
 { pkgs, ... }:
 
 {
-  # Import the sound module.
-  imports = [
-    ./sound.nix
-  ];
-
   # Disable the X11 session.
   services.xserver.enable = false;
 

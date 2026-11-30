@@ -6,7 +6,7 @@
     device = "/var/lib/swapfile";
     size = 8 * 1024; # 8 GiB
   }];
-  
+
   # Hibernation most of the times doesn't work on linux. Also I don't use it.
   systemd.targets.hibernate.enable = false;
   systemd.targets.hybrid-sleep.enable = false;
@@ -15,7 +15,7 @@
   # Enable flakes and other commands.
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
-  # Disable the nixos documentation file.
+  # Disable the nixos documentation app.
   documentation.nixos.enable = false;
 
   # Firmware updates.
@@ -55,11 +55,19 @@
     htop
     git
     tree
-    fastfetch # hehe :>
+    fastfetch 
 
     # Other utilities
     tealdeer
     bat
     starship
+    helix
   ];
+
+  # Container configuration (podman)
+  virtualisation.podman = {
+    enable = true;
+    dockerCompat = true;
+    defaultNetwork.settings.dns_enabled = true;
+  };
 }
