@@ -23,6 +23,7 @@
   programs.steam = {
 		enable = true;
 		extraCompatPackages = with pkgs; [ proton-ge-bin ];
+		extraPackages = with pkgs; [ adwaita-icon-theme ]; # Fix for the cursor theme in gnome.
   };
 
   # Normal packages.
