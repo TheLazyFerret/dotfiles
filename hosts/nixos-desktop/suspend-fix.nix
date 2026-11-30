@@ -3,7 +3,7 @@
 {
 
   # UDEV rules for fixing suspend instant wakeup
-  services.udev.extraRules =  ''
+  services.udev.extraRules = ''
     ACTION=="add", SUBSYSTEM=="pci", DRIVER=="pcieport", ATTR{power/wakeup}="disabled"
   '';
 

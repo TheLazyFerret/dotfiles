@@ -1,11 +1,13 @@
-{ pkgs, ... }: 
+{ pkgs, ... }:
 
 {
   # Swap file.
-  swapDevices = [{
-    device = "/var/lib/swapfile";
-    size = 8 * 1024; # 8 GiB
-  }];
+  swapDevices = [
+    {
+      device = "/var/lib/swapfile";
+      size = 8 * 1024; # 8 GiB
+    }
+  ];
 
   # Hibernation most of the times doesn't work on linux. Also I don't use it.
   systemd.targets.hibernate.enable = false;
@@ -13,7 +15,10 @@
   systemd.targets.suspend-then-hibernate.enable = false;
 
   # Enable flakes and other commands.
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
 
   # Disable the nixos documentation app.
   documentation.nixos.enable = false;
@@ -55,7 +60,7 @@
     htop
     git
     tree
-    fastfetch 
+    fastfetch
 
     # Other utilities
     tealdeer

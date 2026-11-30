@@ -5,7 +5,10 @@
   users.users."lazyferret" = {
     isNormalUser = true;
     description = "LazyFerret";
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+    ];
 
     # packages = with pkgs; [];
 

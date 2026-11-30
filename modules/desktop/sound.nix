@@ -1,4 +1,4 @@
-{ ... }: 
+{ ... }:
 
 {
   # Ensure pulseaudio is disabled.

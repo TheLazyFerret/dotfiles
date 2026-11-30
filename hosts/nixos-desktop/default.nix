@@ -1,12 +1,14 @@
-{ pkgs, ... }: 
+{ pkgs, ... }:
 
 {
-  imports = [ 
-      ./hardware-configuration.nix
-      ./suspend-fix.nix
-      ../../modules/common.nix
-      ../../modules/user.nix
-      ../../modules/desktop
+  imports = [
+    # Modules
+    ../../modules/common.nix # Basic stuff
+    ../../modules/user.nix # User definition
+    ../../modules/desktop # Desktop configuration
+    # Hosts .nix files.
+    ./hardware-configuration.nix
+    ./suspend-fix.nix
   ];
 
   # Bootloader and kernel
@@ -43,5 +45,5 @@
   # Packages only for this host.
   # environment.systemPackages = with pkgs; [];
 
-  system.stateVersion = "26.05"; 
+  system.stateVersion = "26.05";
 }
