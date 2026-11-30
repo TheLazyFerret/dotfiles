@@ -61,12 +61,12 @@
     git
     tree
     fastfetch
+    micro # Alternative and pretty nice simple text editor
 
     # Other utilities
     tealdeer
     bat
     starship
-    helix
   ];
 
   # Container configuration (podman)

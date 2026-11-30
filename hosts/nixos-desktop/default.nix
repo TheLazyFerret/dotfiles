@@ -43,7 +43,7 @@
   };
 
   # Packages only for this host.
-  # environment.systemPackages = with pkgs; [];
+  #environment.systemPackages = with pkgs; [];
 
   system.stateVersion = "26.05";
 }
