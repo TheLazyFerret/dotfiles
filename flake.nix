@@ -17,6 +17,10 @@
       modules = [ ./hosts/nixos-desktop ];
     };
 
+    nixosConfigurations.nixos-laptop = nixpkgs.lib.nixosSystem {
+      modules = [ ./hosts/nixos-laptop ];
+    };
+
     devShells.${system}.default = pkgs.mkShell {
       name = "dotfiles";
       packages = with pkgs; [ nixd nil ];
