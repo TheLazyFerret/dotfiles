@@ -21,7 +21,6 @@
       home-manager.extraSpecialArgs = { inherit inputs username; };
       home-manager.users.${username} = ./home-manager/${username};
     };
-    
   in
   {
 

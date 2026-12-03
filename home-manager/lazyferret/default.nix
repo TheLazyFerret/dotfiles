@@ -1,4 +1,4 @@
-{ ... }: {
+{ username, ... }: {
   # Standalone configuration modules.
   imports = [
     ./shell.nix
@@ -8,8 +8,8 @@
   ];
   
   # Basic information for home manager.
-  home.username = "lazyferret";
-  home.homeDirectory = "/home/lazyferret";
+  home.username = "${username}";
+  home.homeDirectory = "/home/${username}";
 
   # Version when it was installed.
   home.stateVersion = "26.11";
