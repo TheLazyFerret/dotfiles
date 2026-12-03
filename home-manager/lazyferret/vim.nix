@@ -2,6 +2,7 @@
   # Vim configuration
   programs.vim = {
     enable = true;
+    defaultEditor = true;
     extraConfig = ''
       set nocompatible
       set number
@@ -17,5 +18,17 @@
       syntax on
       filetype on
     '';
+  };
+
+  # Hide the useless desktop entries.
+  
+  xdg.desktopEntries.gvim = {
+    name = "gvim";
+    noDisplay = true;
+  };
+
+  xdg.desktopEntries.vim = {
+    name = "vim";
+    noDisplay = true;
   };
 }
