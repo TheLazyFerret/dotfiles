@@ -15,11 +15,19 @@
       path = "$HOME/.histfile";
       size = 1000;
     };
+    shellAliases = {};
   };
 
   # Starship configuration (cool prompt).
   programs.starship = {
     enable = true;
     enableZshIntegration = true;
+  };
+
+  # Direnv for easy switch between dev environments.
+  programs.direnv = {
+    enable = true;
+    enableZshIntegration = true;
+    silent = true;
   };
 }
