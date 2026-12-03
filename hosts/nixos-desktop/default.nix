@@ -4,7 +4,6 @@
   imports = [
     # Modules
     ../../modules/common.nix # Basic stuff
-    ../../modules/user.nix # User definition
     ../../modules/desktop # Desktop configuration
     # Hosts .nix files.
     ./hardware-configuration.nix

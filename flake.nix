@@ -25,7 +25,13 @@
   {
 
     nixosConfigurations.nixos-desktop = nixpkgs.lib.nixosSystem {
-      modules = [ ./hosts/nixos-desktop ];
+      specialArgs = { inherit username fullname; };
+      modules = [
+        ./hosts/nixos-desktop
+        ./modules/user.nix
+        home-manager.nixosModules.home-manager
+        homemanager-config
+      ];
     };
 
     nixosConfigurations.nixos-laptop = nixpkgs.lib.nixosSystem {
