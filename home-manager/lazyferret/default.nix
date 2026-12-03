@@ -1,4 +1,4 @@
-{ pkgs, ... }: {
+{ config, pkgs, ... }: {
   # Basic information for home manager.
   home.username = "lazyferret";
   home.homeDirectory = "/home/lazyferret";
@@ -8,4 +8,5 @@
 
   # Let home manager manage itself.
   programs.home-manager.enable = true;
+
 }
