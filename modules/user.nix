@@ -1,10 +1,10 @@
-{ pkgs, ... }:
+{ pkgs, username, fullname, ... }:
 
 {
   # My personal user profile.
-  users.users."lazyferret" = {
+  users.users."${username}" = {
     isNormalUser = true;
-    description = "LazyFerret";
+    description = "${fullname}";
     extraGroups = [
       "networkmanager"
       "wheel"

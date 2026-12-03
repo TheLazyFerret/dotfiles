@@ -10,10 +10,18 @@
     };
   };
 
-  outputs = inputs@{ nixpkgs, nixpkgs-unstable, home-manager, ... }: 
+  outputs = inputs@{ nixpkgs, nixpkgs-unstable, home-manager, ... }:
   let
     system = "x86_64-linux";
-    pkgs = nixpkgs-unstable.legacyPackages.${system};
+    username = "lazyferret";
+    fullname = "LazyFerret";
+    homemanager-config = {
+      home-manager.useGlobalPkgs = true;
+      home-manager.useUserPackages = true;
+      home-manager.extraSpecialArgs = { inherit inputs username; };
+      home-manager.users.${username} = ./home-manager/${username};
+    };
+    
   in
   {
 
@@ -22,21 +30,18 @@
     };
 
     nixosConfigurations.nixos-laptop = nixpkgs.lib.nixosSystem {
-      modules = [ 
-        ./hosts/nixos-laptop 
-        home-manager.nixosModules.home-manager 
-        {
-          home-manager.useGlobalPkgs = true;
-          home-manager.useUserPackages = true;
-          home-manager.extraSpecialArgs = { inherit inputs; };
-          home-manager.users.lazyferret = ./home-manager/lazyferret;
-        }
+      specialArgs = { inherit username fullname; };
+      modules = [
+        ./hosts/nixos-laptop
+        ./modules/user.nix
+        home-manager.nixosModules.home-manager
+        homemanager-config
       ];
     };
 
-    devShells.${system}.default = pkgs.mkShell {
+    devShells.${system}.default = nixpkgs-unstable.legacyPackages.${system}.mkShell {
       name = "dotfiles";
-      packages = with pkgs; [ nixd nil ];
+      packages = with nixpkgs-unstable.legacyPackages.${system}; [ nixd nil ];
     };
   };
 }
