@@ -40,19 +40,16 @@
     persistent = true;
   };
 
-  # Install vim
+  # Install vim.
+  # Used in home manager.
   programs.vim = {
     enable = true;
     defaultEditor = true;
   };
 
-  # Enable zsh
-  programs.zsh = {
-    enable = true;
-    enableCompletion = true;
-    autosuggestions.enable = true;
-    syntaxHighlighting.enable = true;
-  };
+  # Enable zsh (not default editor).
+  # Used in home manager.
+  programs.zsh.enable = true;
 
   # Packages
   environment.systemPackages = with pkgs; [
@@ -61,12 +58,10 @@
     git
     tree
     fastfetch
-    micro # Alternative and pretty nice simple text editor
 
     # Other utilities
     tealdeer
     bat
-    starship
   ];
 
   # Container configuration (podman)

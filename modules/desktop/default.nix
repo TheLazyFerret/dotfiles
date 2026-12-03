@@ -30,7 +30,6 @@
   environment.systemPackages = with pkgs; [
     heroic # Game launcher for GOG
     qbittorrent # Torrent client
-    zed-editor # IDE
     distrobox # FHS environment
     vesktop # Better discord client
     prismlauncher # Better minecraft client
