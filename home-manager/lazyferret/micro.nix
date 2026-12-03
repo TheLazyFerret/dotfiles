@@ -8,4 +8,9 @@
       tabstospaces = true;
     };
   };
+
+  xdg.desktopEntries.micro = {
+    name = "micro";
+    noDisplay = true;
+  };
 }

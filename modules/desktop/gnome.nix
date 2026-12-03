@@ -11,7 +11,7 @@
   services.gnome.gnome-software.enable = false;
 
   environment.gnome.excludePackages = with pkgs; [
-    simple-scan
+    simple-scan # Document scanner.
     yelp # Help app
     epiphany # Gnome web browser
     snapshot # Camera

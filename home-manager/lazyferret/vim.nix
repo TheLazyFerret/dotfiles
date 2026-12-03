@@ -20,7 +20,7 @@
     '';
   };
 
-  # Hide the useless desktop entries.
+  # Hide the *useless desktop entries.
   
   xdg.desktopEntries.gvim = {
     name = "gvim";

@@ -10,6 +10,7 @@
       "wheel"
     ];
 
+    # Default shell.
     shell = pkgs.zsh;
   };
 

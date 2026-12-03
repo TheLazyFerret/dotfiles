@@ -26,19 +26,6 @@
 		extraPackages = with pkgs; [ adwaita-icon-theme ]; # Fix for the cursor theme in gnome.
   };
 
-  # Normal packages.
-  environment.systemPackages = with pkgs; [
-    heroic # Game launcher for GOG
-    qbittorrent # Torrent client
-    distrobox # FHS environment
-    vesktop # Better discord client
-    prismlauncher # Better minecraft client
-    telegram-desktop # Normal telegram
-  ];
-
-  # Web browser (firefox).
-  programs.firefox.enable = true;
-
   # Enable nix-ld for dynamic linking some programs.
   programs.nix-ld = {
     enable = true;

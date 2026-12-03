@@ -51,17 +51,12 @@
   # Used in home manager.
   programs.zsh.enable = true;
 
-  # Packages
+  # Packages that I want accesible even in root.
   environment.systemPackages = with pkgs; [
     # Basic stuff
-    htop
     git
     tree
-    fastfetch
-
-    # Other utilities
     tealdeer
-    bat
   ];
 
   # Container configuration (podman)

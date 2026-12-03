@@ -2,6 +2,7 @@
   # Standalone configuration modules.
   imports = [
     ./shell.nix
+    ./programs.nix
     ./vim.nix
     ./micro.nix
     ./zed.nix
